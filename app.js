@@ -1,17 +1,33 @@
-const todoForm = document.getElementById('todo-form');
-const taskInput = document.getElementById('task-input');
-const taskList = document.getElementById('task-list');
-
 todoForm.addEventListener('submit', function(event) {
-    event.preventDefault(); // Zatrzymujemy odświeżanie strony
+    event.preventDefault();
 
-    const taskText = taskInput.value; // Pobieramy wartość z pola
+    const taskText = taskInput.value;
 
     if (taskText.trim() !== "") {
-        const newTask = document.createElement('li'); // Tworzymy element li
-        newTask.textContent = taskText; // Ustawiamy tekst zadania
-        taskList.appendChild(newTask); // Dodajemy do listy #task-list
+        const newTask = document.createElement('li');
         
-        taskInput.value = ''; // Czyścimy pole po dodaniu
+        // 1. Tworzymy checkbox
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        
+        // 2. Tworzymy kontener na tekst (żeby łatwiej nim manipulować)
+        const span = document.createElement('span');
+        span.textContent = taskText;
+
+        // 3. Obsługa zdarzenia zmiany checkboxa
+        checkbox.addEventListener('change', function() {
+            if (this.checked) {
+                newTask.classList.add('completed');
+            } else {
+                newTask.classList.remove('completed');
+            }
+        });
+
+        // 4. Składamy wszystko w całość
+        newTask.appendChild(checkbox);
+        newTask.appendChild(span);
+        taskList.appendChild(newTask);
+        
+        taskInput.value = '';
     }
 });
